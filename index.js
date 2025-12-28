@@ -1,6 +1,6 @@
 const TOTAL_PHOTOS = 17; // 🔴 change if needed
 
-// Typed text
+/* Typed text */
 const TYPED_LINES = [
   "From childhood memories…",
   "To dreams, struggles & growth…",
@@ -12,9 +12,9 @@ const typedEl = document.getElementById("typed");
 
 function typeLoop() {
   if (line < TYPED_LINES.length) {
-    const txt = TYPED_LINES[line];
-    if (pos <= txt.length) {
-      typedEl.textContent = txt.slice(0, pos++);
+    const t = TYPED_LINES[line];
+    if (pos <= t.length) {
+      typedEl.textContent = t.slice(0, pos++);
       setTimeout(typeLoop, 50);
     } else {
       setTimeout(() => { pos = 0; line++; typeLoop(); }, 1000);
@@ -23,29 +23,29 @@ function typeLoop() {
 }
 typeLoop();
 
-// Photos
+/* Photos */
 const PHOTOS = Array.from({ length: TOTAL_PHOTOS }, (_, i) => `i (${i + 1}).jpeg`);
 
-// Slideshow
-const slideBox = document.getElementById("slideshow");
+/* Slideshow */
+const slide = document.getElementById("slideshow");
 PHOTOS.forEach((src, i) => {
   const img = new Image();
   img.src = src;
   if (i === 0) img.classList.add("active");
-  slideBox.appendChild(img);
+  slide.appendChild(img);
 });
 
 let cur = 0;
 setInterval(() => {
-  const imgs = slideBox.querySelectorAll("img");
+  const imgs = slide.querySelectorAll("img");
   imgs[cur].classList.remove("active");
   cur = (cur + 1) % imgs.length;
   imgs[cur].classList.add("active");
 }, 3500);
 
-// Gallery
+/* Gallery */
 const grid = document.getElementById("grid");
-PHOTOS.forEach((src) => {
+PHOTOS.forEach(src => {
   const img = new Image();
   img.src = src;
   img.onclick = () => {
@@ -57,42 +57,23 @@ PHOTOS.forEach((src) => {
 document.getElementById("lightbox").onclick = () =>
   document.getElementById("lightbox").classList.remove("open");
 
-// Wishes
-const wishes = [
-  "Always proud of you ❤️",
-  "Keep shining ✨",
-  "Your journey inspires",
-  "More memories ahead 🎉"
-];
-const track = document.getElementById("tickerTrack");
-[...wishes, ...wishes].forEach(w => {
-  const d = document.createElement("div");
-  d.className = "wish";
-  d.textContent = w;
-  track.appendChild(d);
-});
-
-// Music
+/* Music */
 const bgm = document.getElementById("bgm");
-let musicOn = false;
 document.getElementById("musicBtn").onclick = async () => {
-  if (!musicOn) { await bgm.play(); musicOn = true; }
-  else { bgm.pause(); musicOn = false; }
+  if (bgm.paused) await bgm.play();
+  else bgm.pause();
 };
 
-// Surprise
+/* Surprise */
 document.getElementById("surpriseBtn").onclick = () =>
   document.getElementById("modal").classList.add("open");
-document.getElementById("modal").onclick = () =>
-  document.getElementById("modal").classList.remove("open");
 
-// 🎂 Candle Blow + Confetti + Music
+/* 🎂 Blow Candles */
 const micBtn = document.getElementById("micBtn");
 const relightBtn = document.getElementById("relightBtn");
 const flames = ["f1","f2","f3","f4","f5"].map(id => document.getElementById(id));
 
-let stream, ctx, analyser, data, raf;
-let blown = false;
+let ctx, analyser, data, stream, blown = false;
 
 async function startMic() {
   stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -103,12 +84,11 @@ async function startMic() {
 
   analyser.fftSize = 2048;
   data = new Uint8Array(analyser.fftSize);
-
   micBtn.textContent = "Blow Now 💨";
   listen();
 }
 
-function getVolume() {
+function volume() {
   analyser.getByteTimeDomainData(data);
   let sum = 0;
   for (let i = 0; i < data.length; i++) {
@@ -121,33 +101,22 @@ function getVolume() {
 function listen() {
   let start = null;
   function loop() {
-    const vol = getVolume();
-    if (vol > 0.08 && !blown) {
+    if (volume() > 0.08 && !blown) {
       if (!start) start = Date.now();
       else if (Date.now() - start > 300) {
         flames.forEach(f => f.classList.add("off"));
         blown = true;
         relightBtn.style.display = "inline-block";
-
-        confetti({
-          particleCount: 180,
-          spread: 100,
-          origin: { y: 0.6 }
-        });
-
-        bgm.play(); // 🎵 auto music
+        confetti({ particleCount: 180, spread: 100, origin: { y: .6 } });
+        bgm.play();
       }
     } else start = null;
-
-    raf = requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
   }
   loop();
 }
 
-micBtn.onclick = () => {
-  if (!ctx) startMic();
-};
-
+micBtn.onclick = () => { if (!ctx) startMic(); };
 relightBtn.onclick = () => {
   flames.forEach(f => f.classList.remove("off"));
   blown = false;

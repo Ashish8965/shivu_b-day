@@ -15,7 +15,6 @@
 body {
   background: var(--bg);
   color: var(--white);
-  overflow-x: hidden;
 }
 
 header {
@@ -31,7 +30,6 @@ h1 {
 
 .subtitle {
   margin: 15px 0;
-  font-size: 1.2rem;
   color: #ffb6c1;
 }
 
@@ -44,14 +42,14 @@ button {
   color: white;
   font-weight: 600;
   cursor: pointer;
-  transition: .3s;
 }
 
 button:hover {
-  transform: scale(1.08);
   background: #ff69b4;
+  transform: scale(1.05);
 }
 
+/* 🔥 SLIDESHOW FIXED */
 #slideshow {
   width: 90%;
   max-width: 900px;
@@ -60,49 +58,43 @@ button:hover {
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  animation: glow 6s infinite alternate;
-}
-
-@keyframes glow {
-  from { box-shadow: 0 0 20px #ff4d88; }
-  to { box-shadow: 0 0 45px #ff2e63; }
+  background: #111;
+  box-shadow: 0 0 40px #ff2e63;
 }
 
 #slideshow img {
-  position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: contain; /* ✅ FIX */
+  position: absolute;
   opacity: 0;
-  transition: opacity 1.5s;
+  transition: opacity 1.2s ease-in-out;
 }
 
 #slideshow img.active {
   opacity: 1;
 }
 
+/* Gallery */
 .grid {
   width: 90%;
   max-width: 1000px;
-  margin: 20px auto;
+  margin: 20px auto 60px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px;
+  justify-content: center;
 }
 
 .grid img {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 1/1;
   object-fit: cover;
   border-radius: 15px;
   cursor: pointer;
-  transition: .3s;
 }
 
-.grid img:hover {
-  transform: scale(1.05);
-}
-
+/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -120,51 +112,12 @@ button:hover {
 .lightbox img {
   max-width: 90vw;
   max-height: 85vh;
-  border-radius: 15px;
 }
 
-.ticker {
-  width: 90%;
-  max-width: 900px;
-  margin: 20px auto;
-  overflow: hidden;
-  border: 1px solid #fff3;
-  padding: 10px;
-  border-radius: 30px;
-}
-
-.track {
-  display: flex;
-  gap: 30px;
-  animation: scroll 25s linear infinite;
-}
-
-.wish {
-  background: rgba(255,20,147,.25);
-  padding: 8px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-@keyframes scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #aaa;
-}
-footer a {
-  color: var(--pink);
-  text-decoration: none;
-}
-
+/* 🎂 Cake */
 .cake-wrap {
   margin: 100px auto;
   text-align: center;
-  padding-bottom: 100px;
 }
 
 .wish-text {
@@ -172,9 +125,7 @@ footer a {
 }
 
 @keyframes pulse {
-  0% { opacity: 1; }
   50% { opacity: .6; }
-  100% { opacity: 1; }
 }
 
 .cake {
@@ -240,6 +191,19 @@ footer a {
 }
 
 @keyframes flicker {
-  from { transform: translateX(-50%) scale(1); }
   to { transform: translateX(-50%) scale(1.1); }
+}
+
+.modal-box {
+  background: #222;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 420px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
 }
